@@ -172,7 +172,7 @@ PlasmoidItem {
     Component.onCompleted: detectTerminal()
 
     onExpandedChanged: {
-        if (expanded) {
+        if (root.expanded) {
             refresh()
         }
     }
