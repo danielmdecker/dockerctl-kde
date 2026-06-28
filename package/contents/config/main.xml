@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="showRunningOnly" type="Bool">
+            <label>Show only running containers</label>
+            <default>false</default>
+        </entry>
+        <entry name="refreshInterval" type="Int">
+            <label>Auto-refresh interval in seconds (while the popup is open)</label>
+            <default>5</default>
+            <min>1</min>
+            <max>3600</max>
+        </entry>
+        <entry name="terminalApplication" type="String">
+            <label>Terminal application to use for Exec and Logs (empty = auto-detect)</label>
+            <default></default>
+        </entry>
+        <entry name="dockerExecutable" type="String">
+            <label>Path or name of the docker executable</label>
+            <default>docker</default>
+        </entry>
+    </group>
+</kcfg>

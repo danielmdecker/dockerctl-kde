@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "daniel.m.decker@gmail.com",
+                "Name": "Daniel Decker"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Control Docker containers from the Plasma panel",
+        "Icon": "docker",
+        "Id": "com.danielmdecker.dockerctl",
+        "License": "MIT",
+        "Name": "Docker Control",
+        "Version": "0.1.0",
+        "Website": "https://github.com/danielmdecker/dockerctl-kde"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
