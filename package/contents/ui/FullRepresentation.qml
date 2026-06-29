@@ -95,7 +95,7 @@ Item {
                         Layout.alignment: Qt.AlignHCenter
                         implicitWidth: Kirigami.Units.iconSizes.large
                         implicitHeight: Kirigami.Units.iconSizes.large
-                        source: "docker"
+                        source: fullRep.backend.dockerIcon
                         opacity: 0.5
                     }
                     PlasmaComponents.Label {

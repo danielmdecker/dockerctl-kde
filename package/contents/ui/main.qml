@@ -15,7 +15,10 @@ PlasmoidItem {
     // Expose the view model to the full representation.
     property alias listModel: containerModel
 
-    Plasmoid.icon: "docker"
+    // Bundled whale icon, so it renders regardless of the active icon theme.
+    readonly property url dockerIcon: Qt.resolvedUrl("../icons/docker.svg")
+
+    Plasmoid.icon: dockerIcon
     Plasmoid.title: i18n("Docker Control")
     toolTipMainText: i18n("Docker Control")
     toolTipSubText: errorText.length > 0
@@ -159,7 +162,7 @@ PlasmoidItem {
 
         Kirigami.Icon {
             anchors.fill: parent
-            source: "docker"
+            source: root.dockerIcon
             active: parent.containsMouse
         }
     }
