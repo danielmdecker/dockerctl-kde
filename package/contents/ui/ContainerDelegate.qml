@@ -21,6 +21,26 @@ Item {
 
     readonly property bool running: containerState === "running"
 
+    // Action button that renders its icon as a recolorable mask, so the
+    // semantic tint applies consistently regardless of the icon theme.
+    component ActionButton: PlasmaComponents.ToolButton {
+        id: btn
+        property url iconSource
+        property color tint: Kirigami.Theme.textColor
+
+        display: QQC2.AbstractButton.IconOnly
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+        contentItem: Kirigami.Icon {
+            source: btn.iconSource
+            isMask: true
+            color: btn.enabled ? btn.tint : Kirigami.Theme.disabledTextColor
+            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+            implicitHeight: Kirigami.Units.iconSizes.smallMedium
+        }
+    }
+
     RowLayout {
         anchors.fill: parent
         anchors.leftMargin: Kirigami.Units.smallSpacing
@@ -68,54 +88,39 @@ Item {
         }
 
         // ---- action buttons (colored via Kirigami semantic theme colors) ----
-        PlasmaComponents.ToolButton {
+        ActionButton {
             visible: !delegate.running
-            icon.name: "media-playback-start"
-            icon.color: Kirigami.Theme.positiveTextColor
-            display: QQC2.AbstractButton.IconOnly
+            iconSource: Qt.resolvedUrl("../icons/action-start.svg")
+            tint: Kirigami.Theme.positiveTextColor
             onClicked: delegate.backend.startContainer(delegate.containerId)
             QQC2.ToolTip.text: i18n("Start")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
-        PlasmaComponents.ToolButton {
+        ActionButton {
             visible: delegate.running
-            icon.name: "media-playback-stop"
-            icon.color: Kirigami.Theme.neutralTextColor
-            display: QQC2.AbstractButton.IconOnly
+            iconSource: Qt.resolvedUrl("../icons/action-stop.svg")
+            tint: Kirigami.Theme.neutralTextColor
             onClicked: delegate.backend.stopContainer(delegate.containerId)
             QQC2.ToolTip.text: i18n("Stop")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
-        PlasmaComponents.ToolButton {
+        ActionButton {
             enabled: delegate.running
-            icon.name: "utilities-terminal"
-            icon.color: enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
-            display: QQC2.AbstractButton.IconOnly
+            iconSource: Qt.resolvedUrl("../icons/action-exec.svg")
+            tint: Kirigami.Theme.highlightColor
             onClicked: delegate.backend.execContainer(delegate.containerId)
             QQC2.ToolTip.text: enabled ? i18n("Open a shell (exec)") : i18n("Container is not running")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
-        PlasmaComponents.ToolButton {
-            icon.name: "view-list-text"
-            icon.color: Kirigami.Theme.linkColor
-            display: QQC2.AbstractButton.IconOnly
+        ActionButton {
+            iconSource: Qt.resolvedUrl("../icons/action-logs.svg")
+            tint: Kirigami.Theme.linkColor
             onClicked: delegate.backend.showLogs(delegate.containerId)
             QQC2.ToolTip.text: i18n("Show logs")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
-        PlasmaComponents.ToolButton {
+        ActionButton {
             enabled: !delegate.running
-            icon.name: "edit-delete"
-            icon.color: enabled ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
-            display: QQC2.AbstractButton.IconOnly
+            iconSource: Qt.resolvedUrl("../icons/action-delete.svg")
+            tint: Kirigami.Theme.negativeTextColor
             onClicked: delegate.deleteClicked(delegate.containerId, delegate.name)
             QQC2.ToolTip.text: enabled ? i18n("Delete") : i18n("Stop the container before deleting")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
     }
 }
