@@ -61,6 +61,12 @@ for design. Check off as completed.
   - [ ] start / stop / delete-when-stopped
   - [ ] persistence across restart, auto-refresh, daemon-down error, color adaptation
 
+## Post-v0.1.0
+- [x] Sortable `Name` / `Status` column headers: click cycles ascending → descending → off.
+- [x] Status sorts by rank (running = 1, any stopped state = 0).
+- [x] Cumulative multi-column sort following click order (first clicked = primary key).
+- [x] Sort order persisted across sessions (`sortCriteria` config key, JSON).
+
 ## Backlog / future (out of v1 scope)
 - [ ] Search box / name filter in the popup.
 - [ ] Running-container count badge on the panel icon.

@@ -106,15 +106,83 @@ PlasmoidItem {
             })
     }
 
+    // Status sort value: 1 = any running state, 0 = any stopped state.
+    function statusRank(c) {
+        return c.containerState === "running" ? 1 : 0
+    }
+
+    // The persisted, ordered list of sort criteria: [{c: "name"|"status", d: 1|-1}].
+    // List order is sort priority (first entry is the primary key).
+    function sortCriteria() {
+        try {
+            var s = Plasmoid.configuration.sortCriteria
+            if (!s) {
+                return []
+            }
+            var arr = JSON.parse(s)
+            return Array.isArray(arr) ? arr : []
+        } catch (e) {
+            return []
+        }
+    }
+
+    // Cycle a column through ascending -> descending -> unsorted. A newly added
+    // column is appended (lowest priority), so cumulative sorts follow click order.
+    function cycleSort(column) {
+        var arr = sortCriteria()
+        var found = -1
+        for (var i = 0; i < arr.length; i++) {
+            if (arr[i].c === column) {
+                found = i
+                break
+            }
+        }
+        if (found === -1) {
+            arr.push({ c: column, d: 1 })
+        } else if (arr[found].d === 1) {
+            arr[found].d = -1
+        } else {
+            arr.splice(found, 1)
+        }
+        Plasmoid.configuration.sortCriteria = JSON.stringify(arr)
+        applyFilter()
+    }
+
     function applyFilter() {
         var runningOnly = Plasmoid.configuration.showRunningOnly
-        containerModel.clear()
+        var arr = []
         for (var i = 0; i < allContainers.length; i++) {
             var c = allContainers[i]
             if (runningOnly && c.containerState !== "running") {
                 continue
             }
-            containerModel.append(c)
+            arr.push(c)
+        }
+
+        var criteria = sortCriteria()
+        if (criteria.length > 0) {
+            arr.sort(function (a, b) {
+                for (var k = 0; k < criteria.length; k++) {
+                    var crit = criteria[k]
+                    var cmp = 0
+                    if (crit.c === "name") {
+                        var na = (a.name || "").toLowerCase()
+                        var nb = (b.name || "").toLowerCase()
+                        cmp = na < nb ? -1 : (na > nb ? 1 : 0)
+                    } else if (crit.c === "status") {
+                        cmp = statusRank(a) - statusRank(b)
+                    }
+                    if (cmp !== 0) {
+                        return cmp * crit.d
+                    }
+                }
+                return 0
+            })
+        }
+
+        containerModel.clear()
+        for (var j = 0; j < arr.length; j++) {
+            containerModel.append(arr[j])
         }
     }
 

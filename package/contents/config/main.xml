@@ -23,5 +23,9 @@
             <label>Path or name of the docker executable</label>
             <default>docker</default>
         </entry>
+        <entry name="sortCriteria" type="String">
+            <label>Cumulative sort order as JSON, e.g. [{"c":"status","d":1},{"c":"name","d":-1}]</label>
+            <default></default>
+        </entry>
     </group>
 </kcfg>

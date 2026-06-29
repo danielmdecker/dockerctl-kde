@@ -12,6 +12,57 @@ Item {
     property string pendingId: ""
     property string pendingName: ""
 
+    // Reactive view of the persisted sort order; re-parses whenever it changes.
+    readonly property var sortCriteria: {
+        try {
+            return JSON.parse(Plasmoid.configuration.sortCriteria || "[]")
+        } catch (e) {
+            return []
+        }
+    }
+
+    // Clickable column header that shows sort direction and (when more than one
+    // column is active) its priority position. Clicking cycles asc -> desc -> off.
+    component HeaderButton: PlasmaComponents.ToolButton {
+        id: hb
+        property string column
+        readonly property int idx: {
+            var crit = fullRep.sortCriteria
+            for (var i = 0; i < crit.length; i++) {
+                if (crit[i].c === column) {
+                    return i
+                }
+            }
+            return -1
+        }
+        readonly property int dir: idx >= 0 ? fullRep.sortCriteria[idx].d : 0
+
+        flat: true
+        onClicked: fullRep.backend.cycleSort(column)
+        QQC2.ToolTip.text: i18n("Click to sort; click again to reverse, then to clear")
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.smallSpacing / 2
+            PlasmaComponents.Label {
+                text: hb.text
+                font.weight: hb.dir !== 0 ? Font.Bold : Font.Normal
+            }
+            PlasmaComponents.Label {
+                visible: hb.dir !== 0
+                text: hb.dir === 1 ? "▲" : "▼"
+                font: Kirigami.Theme.smallFont
+            }
+            PlasmaComponents.Label {
+                visible: hb.idx >= 0 && fullRep.sortCriteria.length > 1
+                text: (hb.idx + 1)
+                opacity: 0.7
+                font: Kirigami.Theme.smallFont
+            }
+        }
+    }
+
     // Size hints read by the Plasma popup.
     Layout.minimumWidth: Kirigami.Units.gridUnit * 18
     Layout.minimumHeight: Kirigami.Units.gridUnit * 14
@@ -59,6 +110,24 @@ Item {
             text: fullRep.backend.errorText
             visible: fullRep.backend.errorText.length > 0
         }
+
+        // ---- sortable column headers ----
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            HeaderButton {
+                text: i18n("Name")
+                column: "name"
+            }
+            Item { Layout.fillWidth: true }
+            HeaderButton {
+                text: i18n("Status")
+                column: "status"
+            }
+        }
+
+        Kirigami.Separator { Layout.fillWidth: true }
 
         // ---- container list ----
         QQC2.ScrollView {
