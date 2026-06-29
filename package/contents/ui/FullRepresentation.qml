@@ -81,14 +81,32 @@ Item {
                     }
                 }
 
-                Kirigami.PlaceholderMessage {
+                // Empty state. Built from primitives rather than
+                // Kirigami.PlaceholderMessage, which can fail to load inside a
+                // running Plasma session (IconPropertiesGroup type conflict).
+                ColumnLayout {
                     anchors.centerIn: parent
-                    width: parent.width - Kirigami.Units.gridUnit * 4
+                    width: Math.min(parent.width - Kirigami.Units.gridUnit * 2,
+                                    Kirigami.Units.gridUnit * 16)
+                    spacing: Kirigami.Units.smallSpacing
                     visible: listView.count === 0 && fullRep.backend.errorText.length === 0
-                    icon.name: "docker"
-                    text: Plasmoid.configuration.showRunningOnly
-                        ? i18n("No running containers")
-                        : i18n("No containers")
+
+                    Kirigami.Icon {
+                        Layout.alignment: Qt.AlignHCenter
+                        implicitWidth: Kirigami.Units.iconSizes.large
+                        implicitHeight: Kirigami.Units.iconSizes.large
+                        source: "docker"
+                        opacity: 0.5
+                    }
+                    PlasmaComponents.Label {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.WordWrap
+                        opacity: 0.7
+                        text: Plasmoid.configuration.showRunningOnly
+                            ? i18n("No running containers")
+                            : i18n("No containers")
+                    }
                 }
             }
         }
