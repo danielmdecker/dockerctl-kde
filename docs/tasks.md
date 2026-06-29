@@ -3,9 +3,10 @@
 Concrete, ordered work items. See [`spec.md`](./spec.md) for requirements and [`plan.md`](./plan.md)
 for design. Check off as completed.
 
-> **Status:** implementation complete and statically validated (qmllint clean, package installs &
-> registers, `docker ps` parsing verified against real containers). Items left unchecked require a
-> live Plasma GUI session (`plasmoidviewer` or the panel) to confirm.
+> **Status:** implemented and running live — the container list renders in the panel and Exec/Logs
+> open the terminal. Two post-implementation bugs were fixed: a zero-height popup (layout root) and
+> `Kirigami.PlaceholderMessage` failing to load in a Plasma session. Items still unchecked below need
+> explicit interactive confirmation (start/stop/delete actions, persistence, color adaptation).
 
 ## M0 — Project scaffolding
 - [x] Create `package/` tree: `contents/ui/`, `contents/config/`.
@@ -52,9 +53,13 @@ for design. Check off as completed.
 
 ## M7 — Packaging, install & test
 - [x] Install via `./install.sh`; package registers as `com.danielmdecker.dockerctl`.
-- [ ] Add to panel and verify it loads. _(needs live session)_
-- [ ] (Optional) `sudo pacman -S plasma-sdk` and iterate with `plasmoidviewer -a ./package`.
-- [ ] Run the end-to-end verification checklist from `plan.md` (status, start/stop, delete-when-stopped, logs/exec terminal, persistence, auto-refresh, daemon-down error, color adaptation). _(needs live session)_
+- [x] Add to panel and verify it loads (container list renders).
+- [x] (Optional) `sudo pacman -S plasma-sdk` and iterate with `plasmoidviewer -a ./package`.
+- [~] Run the end-to-end verification checklist from `plan.md`:
+  - [x] container list + status render
+  - [x] logs/exec open the terminal
+  - [ ] start / stop / delete-when-stopped
+  - [ ] persistence across restart, auto-refresh, daemon-down error, color adaptation
 
 ## Backlog / future (out of v1 scope)
 - [ ] Search box / name filter in the popup.
