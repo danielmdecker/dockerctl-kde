@@ -15,8 +15,21 @@ PlasmoidItem {
     // Expose the view model to the full representation.
     property alias listModel: containerModel
 
-    // Bundled whale icon, so it renders regardless of the active icon theme.
-    readonly property url dockerIcon: Qt.resolvedUrl("../icons/docker.svg")
+    // Bundled whale icon, used as a fallback so the panel still renders when the
+    // active icon theme has no "docker-desktop" icon.
+    readonly property url bundledIcon: Qt.resolvedUrl("../icons/docker.svg")
+
+    // Prefer the theme's docker-desktop icon; fall back to the bundled copy.
+    readonly property var dockerIcon: iconProbe.valid ? "docker-desktop" : bundledIcon
+
+    // Probes whether the active icon theme provides "docker-desktop".
+    Kirigami.Icon {
+        id: iconProbe
+        source: "docker-desktop"
+        visible: false
+        width: 0
+        height: 0
+    }
 
     Plasmoid.icon: dockerIcon
     Plasmoid.title: i18n("Docker Control")
