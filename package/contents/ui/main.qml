@@ -20,15 +20,17 @@ PlasmoidItem {
     readonly property url bundledIcon: Qt.resolvedUrl("../icons/docker.svg")
 
     // Prefer the theme's docker-desktop icon; fall back to the bundled copy.
-    readonly property var dockerIcon: iconProbe.valid ? "docker-desktop" : bundledIcon
+    // `valid` only checks that `source` is non-empty, so test `status` instead.
+    readonly property var dockerIcon: iconProbe.status === Kirigami.Icon.Ready ? "docker-desktop" : bundledIcon
 
     // Probes whether the active icon theme provides "docker-desktop".
+    // Kirigami.Icon skips loading at 0x0, so the probe needs a nonzero size.
     Kirigami.Icon {
         id: iconProbe
         source: "docker-desktop"
         visible: false
-        width: 0
-        height: 0
+        width: 1
+        height: 1
     }
 
     Plasmoid.icon: dockerIcon
